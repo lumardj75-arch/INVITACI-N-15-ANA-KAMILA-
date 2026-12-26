@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152f">
+<title>Los XV de Ana Kamila</title>
+<style>
+:root{--navy:#06142d;--navy2:#0b2145;--silver:#dce5f2;--pale:#f4f7fc;--muted:#b9c6d9;--gold:#c8b98e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--pale);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button,a{font:inherit}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.4;animation:twinkle 3.5s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.6)}}
+.petal{position:fixed;top:-10vh;z-index:1;pointer-events:none;color:#d8e2f1;opacity:.45;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(70px,115vh,0) rotate(420deg)}}
+main{position:relative;z-index:2}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:56px 22px;position:relative;isolation:isolate}
+.screen:before{content:"";position:absolute;inset:14px;border:1px solid rgba(220,229,242,.22);pointer-events:none}
+.screen:after{content:"";position:absolute;inset:22px;border:1px solid rgba(220,229,242,.08);pointer-events:none}
+.hero{background:radial-gradient(ellipse at 50% 45%,#18335b 0%,#0b1d3b 42%,#06142d 78%)}
+.hero-inner{text-align:center;max-width:760px;animation:heroIn 1.5s both;position:relative}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px) scale(.98);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--muted)}
+.crown{font-size:34px;color:var(--silver);filter:drop-shadow(0 0 12px #a9c3e8);margin:12px 0}
+h1{font-weight:400;line-height:1.08;font-size:clamp(42px,10vw,82px);margin:12px 0;color:#f7f9ff;text-shadow:0 4px 30px #a9c3e855}
+h1 span{display:block;font-style:italic;font-size:.47em;letter-spacing:.16em;margin-top:18px;color:#cbd7e8}
+.rule{width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent);margin:24px auto}
+.hero p{font-size:18px;color:#d2dceb;line-height:1.7}
+.seal{margin:35px auto 0;width:68px;height:68px;border:1px solid #dce5f288;border-radius:50%;display:grid;place-items:center;color:#e5edf8;font:12px Arial;letter-spacing:.12em;box-shadow:0 0 25px #b9d0ed22}
+.scroll{display:inline-block;margin-top:36px;color:#d9e3f1;text-decoration:none;font:10px Arial;letter-spacing:.22em;text-transform:uppercase}
+.scroll b{display:block;font-size:22px;font-weight:400;margin-top:8px;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.story{background:linear-gradient(145deg,#0b2145,#07152f 68%)}
+.content{max-width:720px;text-align:center}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#b9c9df}
+h2{font-size:clamp(32px,7vw,54px);font-weight:400;line-height:1.15;margin:18px 0;color:#f2f6fd}
+.story-copy{font-size:clamp(18px,4vw,23px);line-height:1.8;color:#d6e0ef}
+.signature{font-style:italic;color:#bfcfe4;font-size:19px;margin-top:24px}
+.ornament{font-size:27px;color:#b7c9e2;letter-spacing:.35em;margin:20px 0}
+.name{background:radial-gradient(ellipse at center,#1b3964,#081832 65%,#06142d)}
+.name h2{font-size:clamp(39px,9vw,76px);letter-spacing:.03em;text-shadow:0 0 30px #b8d2f344}
+.xv{font-size:clamp(90px,22vw,170px);line-height:.9;color:#dce6f3;text-shadow:0 0 35px #c6d8ef66;font-weight:400}
+.name .subtitle{letter-spacing:.32em;font:12px Arial,sans-serif;color:#c7d4e7;margin-top:22px}
+.details{background:linear-gradient(160deg,#07152f,#10284c)}
+.details-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:28px auto;max-width:620px}
+.detail{padding:24px 20px;border:1px solid #cbd9eb55;background:#ffffff08;backdrop-filter:blur(8px)}
+.detail .ico{font-size:27px;margin-bottom:10px}
+.detail h3{font-size:24px;font-weight:400;margin:5px 0 10px}
+.detail p{font:15px/1.7 Arial,sans-serif;color:#d1dceb;margin:4px 0}
+.detail strong{color:#fff;font-weight:600}
+.rsvp{background:radial-gradient(ellipse at 50% 25%,#19365e,#06142d 75%)}
+.rsvp-card{max-width:650px;text-align:center;border:1px solid #d6e2f055;padding:clamp(28px,7vw,54px) 22px;background:#ffffff08}
+.rsvp p{font:16px/1.7 Arial,sans-serif;color:#d5dfed}
+.cta{display:inline-block;margin-top:20px;padding:15px 25px;border:1px solid #e0e8f4;background:linear-gradient(120deg,#dce5f2,#aebfd5);color:#08172f;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:.3s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 10px 30px #c6d8ef33}
+footer{padding:30px 15px;text-align:center;color:#9eafc7;font:11px Arial,sans-serif;letter-spacing:.16em;background:#06142d}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity 1s ease,transform 1s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(min-width:650px){.details-grid{grid-template-columns:1fr 1fr}.detail:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div aria-hidden="true" class="petal" style="left:8%;animation-duration:18s;animation-delay:-8s">✧</div>
+<div aria-hidden="true" class="petal" style="left:28%;animation-duration:23s;animation-delay:-15s">❀</div>
+<div aria-hidden="true" class="petal" style="left:57%;animation-duration:20s;animation-delay:-4s">✧</div>
+<div aria-hidden="true" class="petal" style="left:83%;animation-duration:25s;animation-delay:-12s">❀</div>
+<main>
+<section class="screen hero" id="inicio">
+ <div class="hero-inner">
+  <div class="eyebrow">Una noche para recordar</div>
+  <div class="crown">♕</div>
+  <h1>Una historia<br>llamada Ana Kamila<span>Mis XV años</span></h1>
+  <div class="rule"></div>
+  <p>Hay momentos que merecen ser celebrados<br>y sueños que merecen convertirse en recuerdos.</p>
+  <div class="seal">XV</div>
+  <a class="scroll" href="#historia">Descubre esta historia<b>⌄</b></a>
+ </div>
+</section>
+<section class="screen story" id="historia">
+ <div class="content reveal">
+  <div class="kicker">Con amor, de mamá y papá</div>
+  <div class="ornament">❧ ✧ ❧</div>
+  <h2>Quince años de amor</h2>
+  <p class="story-copy">Hace quince años llegó a nuestras vidas una niña que llenó nuestros días de luz. Hoy, al verla crecer y convertirse en una hermosa joven, nuestro corazón se llena de orgullo, gratitud y emoción.</p>
+  <p class="story-copy">Hija, que nunca dejes de soñar, que Dios guíe cada uno de tus pasos y que la vida te regale razones infinitas para sonreír. Siempre estaremos a tu lado, celebrando tus triunfos y abrazándote en cada camino.</p>
+  <div class="signature">Con todo nuestro amor, tus padres.</div>
+ </div>
+</section>
+<section class="screen name">
+ <div class="content reveal">
+  <div class="kicker">La protagonista de esta noche</div>
+  <div class="ornament">✧ ❀ ✧</div>
+  <div class="xv">XV</div>
+  <h2>ANA KAMILA<br>TRIGOS SANDOVAL</h2>
+  <div class="subtitle">MIS QUINCE AÑOS</div>
+  <div class="rule"></div>
+  <p class="story-copy">Con mucha alegría queremos invitarte<br>a compartir este día tan especial.</p>
+ </div>
+</section>
+<section class="screen details">
+ <div class="content reveal">
+  <div class="kicker">Celebremos juntos</div>
+  <h2>Una fecha, dos momentos especiales</h2>
+  <div class="details-grid">
+   <article class="detail">
+    <div class="ico">✧ ⛪ ✧</div><h3>Santa Misa</h3>
+    <p>Nos encantará contar con tu compañía para dar gracias a Dios.</p>
+    <p><strong>6:00 p. m.</strong></p>
+    <p>Catedral San Luis Beltrán</p>
+   </article>
+   <article class="detail">
+    <div class="ico">❀</div><h3>La celebración</h3>
+    <p>Después, acompáñanos a celebrar esta noche inolvidable.</p>
+    <p><strong>7:30 p. m.</strong></p>
+    <p>El Kiosko de Lumar<br>Barrio Las Delicias</p>
+   </article>
+   <article class="detail">
+    <div class="ico">♕</div><h3>Guarda la fecha</h3>
+    <p><strong>Sábado, 9 de enero de 2027</strong></p>
+   </article>
+  </div>
+ </div>
+</section>
+<section class="screen rsvp">
+ <div class="rsvp-card reveal">
+  <div class="kicker">Tu presencia hará esta noche aún más especial</div>
+  <div class="ornament">✧ ❀ ✧</div>
+  <h2>¿Nos acompañas?</h2>
+  <p>Por favor, confirma tu asistencia e indícanos cuántas personas nos acompañarán. ¡Será una alegría compartir contigo!</p>
+  <a class="cta" href="https://wa.me/573232811716?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Ana%20Kamila.%20Asistiremos%3A%20" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+  <div class="rule"></div>
+  <p>Con cariño,<br><strong>La familia Trigos Sandoval</strong></p>
+ </div>
+</section>
+</main>
+<footer>ANA KAMILA · XV AÑOS · 09.01.2027</footer>
+<script>
+(function(){
+ const sky=document.getElementById('stars');
+ for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.animationDuration=(2+Math.random()*4)+'s';sky.appendChild(s)}
+ const items=document.querySelectorAll('.reveal');
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.16});items.forEach(el=>io.observe(el))}else{items.forEach(el=>el.classList.add('visible'))}
+})();
+</script>
+</body>
+</html>
